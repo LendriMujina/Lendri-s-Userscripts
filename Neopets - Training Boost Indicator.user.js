@@ -40,7 +40,9 @@
     const boostP = 600;
     const boostQ = 650;
     const boostR = 700;
-    const boostZ = 750;
+    const boostS = 750;
+	const boostT = 800;
+    const boostU = 850;
     const l54 = "<img src='https://i.imgur.com/qozqrtb.png' title='League 54'>";
     const l97 = "<img src='https://i.imgur.com/TU1sWM7.png' title='League 97'>";
     const lFy = "<img src='https://images.neopets.com/neoboards/smilies/fyora.gif' style='width:10px;height:10px;' title='Fyora League'>";
@@ -178,19 +180,29 @@
             amt = 14;
             next = boostR;
         }
-        else if(inputNum < boostZ){
+        else if(inputNum < boostS){
             lev = 19;
             amt = 15;
-            next = boostZ;
+            next = boostS;
+        }
+        else if(inputNum < boostT){
+            lev = 20;
+            amt = 16;
+            next = boostT;
+        }
+        else if(inputNum < boostU){
+			lev = 21;
+            amt = 17;
+            next = boostU;
         }
         else {
             lev = 20;
-            amt = 16;
+            amt = 18;
             next = inputNum;
             legalLeague = lCz;
         }
      
-    var message = "<span style='color:#00F;'>×"+ amt + " <span style='font-size:0.5em;'>(Boost " + lev + "/20 - next "+ (next - inputNum) + ")</span></span>" + legalLeague;
+    var message = "<span style='color:#00F;'>×"+ amt + " <span style='font-size:0.5em;'>(Boost " + lev + "/22 - next "+ (next - inputNum) + ")</span></span>" + legalLeague;
     return message;
     }
      
