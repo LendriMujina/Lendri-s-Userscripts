@@ -2,7 +2,7 @@
 
     // ==UserScript==
     // @name           Neopets - Training ATK/DEF Boost Indicator
-    // @version        2024-11-03
+    // @version        2025-04-06
     // @namespace      https://www.neopets.com/
     // @match          *://*.neopets.com/island/training.phtml?type=status
     // @match          *://*.neopets.com/island/fight_training.phtml?type=status
@@ -41,7 +41,7 @@
     const boostQ = 650;
     const boostR = 700;
     const boostS = 750;
-	const boostT = 800;
+const boostT = 800;
     const boostU = 850;
     const l54 = "<img src='https://i.imgur.com/qozqrtb.png' title='League 54'>";
     const l97 = "<img src='https://i.imgur.com/TU1sWM7.png' title='League 97'>";
@@ -191,7 +191,7 @@
             next = boostT;
         }
         else if(inputNum < boostU){
-			lev = 21;
+	lev = 21;
             amt = 17;
             next = boostU;
         }
