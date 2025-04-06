@@ -191,12 +191,12 @@ const boostT = 800;
             next = boostT;
         }
         else if(inputNum < boostU){
-		lev = 21;
+	lev = 21;
             amt = 17;
             next = boostU;
         }
         else {
-            lev = 20;
+            lev = 22;
             amt = 18;
             next = inputNum;
             legalLeague = lCz;
