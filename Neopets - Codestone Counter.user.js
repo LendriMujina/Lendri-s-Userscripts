@@ -1,62 +1,89 @@
 // ==UserScript==
-// @name         Neopets - Codestone Counter
+// @name         Neopets - Codestone Counter (with SDB Autofill)
 // @namespace    http://tampermonkey.net/
-// @version      2024-11-03
-// @description  Quickly view required training items, with a link to retrieve them.
-// @author       Lendri Mujina
-// @match        *.neopets.com/island/training.phtml?type=status*
-// @match        *.neopets.com/island/fight_training.phtml?type=status*
-// @match        *.neopets.com/pirates/academy.phtml?type=status*
-// @downloadURL  https://raw.githubusercontent.com/LendriMujina/Lendri-s-Userscripts/refs/heads/main/Neopets%20-%20Codestone%20Counter.user.js
-// @icon         https://pets.neopets.com/cp/j58z8q5z/1/1.png
+// @version      2024-04-11
+// @description  Counts needed training items, links to your SDB, and pre-fills return fields there.
+// @author       Lendri Mujina (with help from ChatGPT 4o)
+// @match        *://www.neopets.com/island/training.phtml?type=status*
+// @match        *://www.neopets.com/island/fight_training.phtml?type=status*
+// @match        *://www.neopets.com/pirates/academy.phtml?type=status*
+// @match        *://www.neopets.com/safetydeposit.phtml?*
 // @grant        none
+// @icon         https://pets.neopets.com/cp/trvdz7jc/1/1.png
 // ==/UserScript==
 
-(function() {
+(function () {
   'use strict';
 
-  // Define codestones and dubloons to count with image paths
+  const url = window.location.href;
+
+  // === Autofill: SDB Side ===
+if (
+  url.includes("process_safetydeposit.phtml") ||
+  url.includes("safetydeposit.phtml")
+) {
+  const params = new URLSearchParams(window.location.search);
+
+  for (const [key, value] of params.entries()) {
+    const match = key.match(/^fill\[(\d+)\]$/);
+    if (match) {
+      const itemId = match[1];
+      const input = document.querySelector(`input[name='back_to_inv[${itemId}]']`);
+      if (input) {
+        input.value = value;
+        input.setAttribute("data-remove_val", "y");
+         let bg = input.parentNode.parentNode;
+         bg.setAttribute("bgcolor","#ffffcc");
+        console.log(`[SDB Autofill] Set item ${itemId} to ${value}`);
+      } else {
+        console.warn(`[SDB Autofill] No input found for item ${itemId}`);
+      }
+    }
+  }
+
+  return;
+}
+
+  // === Training Side ===
+
   const itemsToCount = {
     codestones: [
-      { name: "Mau", src: "//images.neopets.com/items/codestone1.gif" },
-      { name: "Tai-Kai", src: "//images.neopets.com/items/codestone2.gif" },
-      { name: "Lu", src: "//images.neopets.com/items/codestone3.gif" },
-      { name: "Vo", src: "//images.neopets.com/items/codestone4.gif" },
-      { name: "Eo", src: "//images.neopets.com/items/codestone5.gif" },
-      { name: "Main", src: "//images.neopets.com/items/codestone6.gif" },
-      { name: "Zei", src: "//images.neopets.com/items/codestone7.gif" },
-      { name: "Orn", src: "//images.neopets.com/items/codestone8.gif" },
-      { name: "Har", src: "//images.neopets.com/items/codestone9.gif" },
-      { name: "Bri", src: "//images.neopets.com/items/codestone10.gif" },
-      { name: "Mag", src: "//images.neopets.com/items/codestone11.gif" },
-      { name: "Vux", src: "//images.neopets.com/items/codestone12.gif" },
-      { name: "Cui", src: "//images.neopets.com/items/codestone13.gif" },
-      { name: "Kew", src: "//images.neopets.com/items/codestone14.gif" },
-      { name: "Sho", src: "//images.neopets.com/items/codestone15.gif" },
-      { name: "Zed", src: "//images.neopets.com/items/codestone16.gif" },
+      { name: "Mau", id: 7458, src: "//images.neopets.com/items/codestone1.gif" },
+      { name: "Tai-Kai", id: 7459, src: "//images.neopets.com/items/codestone2.gif" },
+      { name: "Lu", id: 7460, src: "//images.neopets.com/items/codestone3.gif" },
+      { name: "Vo", id: 7461, src: "//images.neopets.com/items/codestone4.gif" },
+      { name: "Eo", id: 7462, src: "//images.neopets.com/items/codestone5.gif" },
+      { name: "Main", id: 7463, src: "//images.neopets.com/items/codestone6.gif" },
+      { name: "Zei", id: 7464, src: "//images.neopets.com/items/codestone7.gif" },
+      { name: "Orn", id: 7465, src: "//images.neopets.com/items/codestone8.gif" },
+      { name: "Har", id: 7466, src: "//images.neopets.com/items/codestone9.gif" },
+      { name: "Bri", id: 7467, src: "//images.neopets.com/items/codestone10.gif" },
+      { name: "Mag", id: 22208, src: "//images.neopets.com/items/codestone11.gif" },
+      { name: "Vux", id: 22209, src: "//images.neopets.com/items/codestone12.gif" },
+      { name: "Cui", id: 22210, src: "//images.neopets.com/items/codestone13.gif" },
+      { name: "Kew", id: 22211, src: "//images.neopets.com/items/codestone14.gif" },
+      { name: "Sho", id: 22212, src: "//images.neopets.com/items/codestone15.gif" },
+      { name: "Zed", id: 22213, src: "//images.neopets.com/items/codestone16.gif" }
     ],
     dubloons: [
-      { name: "💀1", src: "//images.neopets.com/items/dubloon1.gif" },
-      { name: "💀2", src: "//images.neopets.com/items/dubloon2.gif" },
-      { name: "💀5", src: "//images.neopets.com/items/dubloon3.gif" },
+      { name: "💀1", id: 12755, src: "//images.neopets.com/items/dubloon1.gif" },
+      { name: "💀2", id: 12756, src: "//images.neopets.com/items/dubloon2.gif" },
+      { name: "💀5", id: 12757, src: "//images.neopets.com/items/dubloon3.gif" }
     ]
   };
 
-  // Function to count occurrences of each item within the specified DOM container
   function countItems(items, container) {
     return items.map(item => ({
       name: item.name,
+      id: item.id,
       count: container.querySelectorAll(`img[src="${item.src}"]`).length
-    }));
+    })).filter(item => item.count > 0);
   }
 
 function renderTable(counts, link, type) {
-  // Set the number of items per row based on the page URL
   const itemsPerRow = window.location.href.includes("island/training.phtml") ? 5 : 3;
 
   let rows = '';
-
-  // Loop through items and group them into rows
   for (let i = 0; i < counts.length; i += itemsPerRow) {
     const rowItems = counts.slice(i, i + itemsPerRow);
     rows += '<tr>';
@@ -73,32 +100,44 @@ function renderTable(counts, link, type) {
     <table style="font-family: monospace; width: 100%; max-width: 600px; margin: auto; border-spacing: 10px;">
       <tbody>${rows}</tbody>
     </table>
-    <br><a href="${link}">${type} SDB link</a>`;
+    <br><a href="${link}" target="_blank" style="font-weight: bold;">${type}</a>`;
+};
+
+  function buildTransferLink(counts, categoryId) {
+  const baseUrl = `https://www.neopets.com/safetydeposit.phtml?category=${categoryId}`;
+  const queryString = counts
+    .map(item => `fill[${item.id}]=${item.count}`)
+    .join("&");
+  return `${baseUrl}&${queryString}`;
 }
 
-  // Detect the page type and get relevant item counts
-  const url = window.location.href;
-  const container = document.querySelector('td.content > p > table > tbody'); // Restrict search area
-  if (!container) return; // Exit if the specified container is not found
+  // === Page Detection + Table Injection ===
+
+  const container = document.querySelector('td.content > p > table > tbody');
+  if (!container) return;
 
   let counts = [];
-  let newHeaderText, sdbLink;
+  let linkText = "SDB link";
 
-  if (url.includes("island/training")) {
-    counts = countItems(itemsToCount.codestones.slice(0, 10), container);
-    sdbLink = "https://www.neopets.com/safetydeposit.phtml?obj_name=&category=2";
-    newHeaderText = renderTable(counts, sdbLink, "Codestone");
-  } else if (url.includes("island/fight_training")) {
-    counts = countItems(itemsToCount.codestones.slice(10), container);
-    sdbLink = "https://www.neopets.com/safetydeposit.phtml?obj_name=&category=2";
-    newHeaderText = renderTable(counts, sdbLink, "Codestone");
-  } else if (url.includes("pirates/academy")) {
-    counts = countItems(itemsToCount.dubloons, container);
-    sdbLink = "https://www.neopets.com/safetydeposit.phtml?obj_name=&category=3";
-    newHeaderText = renderTable(counts, sdbLink, "Dubloon");
-  }
+  let category = 2; // Default to codestones
 
-  // Insert the generated table into the header text element
+if (url.includes("island/training")) {
+  counts = countItems(itemsToCount.codestones.slice(0, 10), container);
+  linkText = "Retrieve Codestones from SDB";
+  category = 2;
+} else if (url.includes("island/fight_training")) {
+  counts = countItems(itemsToCount.codestones.slice(10), container);
+  linkText = "Retrieve Red Codestones from SDB";
+  category = 2;
+} else if (url.includes("pirates/academy")) {
+  counts = countItems(itemsToCount.dubloons, container);
+  linkText = "Retrieve Dubloons from SDB";
+  category = 3;
+}
+
+const sdbLink = buildTransferLink(counts, category);
+  const newHeaderText = renderTable(counts, sdbLink, linkText);
+
   const headerText = document.querySelector("td.content > div > p > b") || document.querySelector("td.content > p > b");
   if (headerText) {
     headerText.innerHTML = newHeaderText;
