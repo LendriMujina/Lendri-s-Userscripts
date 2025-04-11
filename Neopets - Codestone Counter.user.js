@@ -8,6 +8,7 @@
 // @match        *://www.neopets.com/island/fight_training.phtml?type=status*
 // @match        *://www.neopets.com/pirates/academy.phtml?type=status*
 // @match        *://www.neopets.com/safetydeposit.phtml?*
+// @downloadURL  https://github.com/LendriMujina/Lendri-s-Userscripts/raw/refs/heads/main/Neopets%20-%20Codestone%20Counter.user.js
 // @grant        none
 // @icon         https://pets.neopets.com/cp/trvdz7jc/1/1.png
 // ==/UserScript==
