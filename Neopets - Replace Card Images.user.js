@@ -1,9 +1,9 @@
 // ==UserScript==
 // @name         Neopets - Replace Card Images
 // @namespace    http://tampermonkey.net/
-// @version      1.0
+// @version      2025-09-07
 // @description  Replace the playing cards on Neopets PHP games with custom ones.
-// @author       You
+// @author       ChatGPT 4o & Lendri Mujina
 // @match        *://www.neopets.com/games/*
 // @icon         https://pets.neopets.com/cp/trvdz7jc/1/1.png
 // @grant        none
