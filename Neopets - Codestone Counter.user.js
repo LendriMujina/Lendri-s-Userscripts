@@ -1,9 +1,9 @@
 // ==UserScript==
 // @name         Neopets - Codestone Counter (with SDB Autofill)
 // @namespace    http://tampermonkey.net/
-// @version      2024-04-11
+// @version      2025-09-08
 // @description  Counts needed training items, links to your SDB, and pre-fills return fields there.
-// @author       Lendri Mujina (with help from ChatGPT 4o)
+// @author       Lendri Mujina
 // @match        *://www.neopets.com/island/training.phtml?type=status*
 // @match        *://www.neopets.com/island/fight_training.phtml?type=status*
 // @match        *://www.neopets.com/pirates/academy.phtml?type=status*
