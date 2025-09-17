@@ -2,7 +2,7 @@
 // @name         Neopets - TVW P2W Popup Blocker
 // @namespace    https://staybrowser.com/
 // @version      2025-09-16
-// @description  Removes the popup on the TVW hub page ordering you to buy chapter boosters.
+// @description  Removes the popup on the Void Within hub page telling you to buy chapter boosters.
 // @author       Lendri Mujina
 // @match        https://www.neopets.com/tvw/
 // @grant        none
