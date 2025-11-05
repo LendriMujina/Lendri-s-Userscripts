@@ -1,7 +1,7 @@
 // ==UserScript==
 // @name         Neopets - Codestone Counter (with SDB Autofill)
 // @namespace    http://tampermonkey.net/
-// @version      2025-09-08
+// @version      2025-11-05
 // @description  Counts needed training items, links to your SDB, and pre-fills return fields there.
 // @author       Lendri Mujina
 // @match        *://www.neopets.com/island/training.phtml?type=status*
@@ -114,7 +114,7 @@ function renderTable(counts, link, type) {
 
   // === Page Detection + Table Injection ===
 
-  const container = document.querySelector('td.content > p > table > tbody');
+  const container = document.querySelector('table[width="500"][align="center"][cellpadding="3"][cellspacing="0"] > tbody');
   if (!container) return;
 
   let counts = [];
