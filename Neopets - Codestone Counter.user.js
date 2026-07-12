@@ -1,13 +1,13 @@
 // ==UserScript==
 // @name         Neopets - Codestone Counter (with SDB Autofill)
 // @namespace    http://tampermonkey.net/
-// @version      2025-11-05
-// @description  Counts needed training items, links to your SDB, and pre-fills return fields there.
+// @version      2026-07-11
+// @description  Counts needed training items, links to your SDB, and pre-fills return fields there. Now supports the updated SDB.
 // @author       Lendri Mujina
 // @match        *://www.neopets.com/island/training.phtml?type=status*
 // @match        *://www.neopets.com/island/fight_training.phtml?type=status*
 // @match        *://www.neopets.com/pirates/academy.phtml?type=status*
-// @match        *://www.neopets.com/safetydeposit.phtml?*
+// @match        *://www.neopets.com/safetydeposit.phtml*
 // @downloadURL  https://github.com/LendriMujina/Lendri-s-Userscripts/raw/refs/heads/main/Neopets%20-%20Codestone%20Counter.user.js
 // @grant        none
 // @icon         https://pets.neopets.com/cp/trvdz7jc/1/1.png
@@ -19,31 +19,66 @@
   const url = window.location.href;
 
   // === Autofill: SDB Side ===
-if (
-  url.includes("process_safetydeposit.phtml") ||
-  url.includes("safetydeposit.phtml")
-) {
-  const params = new URLSearchParams(window.location.search);
+  // Credit to xiaoxiong for this module; I never would have figured out how to work with the new layout otherwise.
 
-  for (const [key, value] of params.entries()) {
-    const match = key.match(/^fill\[(\d+)\]$/);
-    if (match) {
-      const itemId = match[1];
-      const input = document.querySelector(`input[name='back_to_inv[${itemId}]']`);
-      if (input) {
-        input.value = value;
-        input.setAttribute("data-remove_val", "y");
-         let bg = input.parentNode.parentNode;
-         bg.setAttribute("bgcolor","#ffffcc");
-        console.log(`[SDB Autofill] Set item ${itemId} to ${value}`);
-      } else {
-        console.warn(`[SDB Autofill] No input found for item ${itemId}`);
-      }
-    }
+  if (
+	url.includes("process_safetydeposit.phtml") ||
+	url.includes("safetydeposit.phtml")
+  ) {
+    (async () => {
+      await waitFor(".sdb-table tbody .sdb-item-checkbox");
+	  const sdbTable = document.querySelector("#sdb-vue-app .sdb-table tbody");
+	  if (!sdbTable) return;
+	  const urlParams = new URLSearchParams(window.location.search);
+	  for (const [key, value] of urlParams.entries()) {
+		const match = key.match(/^fill\[(\d+)\]$/);
+		if (match) {
+		  const itemId = match[1];
+		  const itemCheckbox = sdbTable.querySelector("#sdb-chk-"+itemId) ?? null;
+		  if(!itemCheckbox){
+			console.warn(`[SDB Autofill] No input found for item ${itemId}`);
+			continue;
+		  }
+		  const itemRow = itemCheckbox.closest("tr");
+		  const itemQtyInput = itemRow.querySelector(".np-stepper-input");
+		  itemCheckbox.click();
+		  itemQtyInput.value = value;
+		  console.log(`[SDB Autofill] Set item ${itemId} to ${value}`);
+		}
+	  }
+	  const selectAction = await waitFor(".sdb-drawer select");
+	  selectAction.value = "inventory";
+	  selectAction.dispatchEvent(new Event("change", { bubbles: true }));
+    })().catch(error => {
+      console.error("[SDB Autofill] Error:", error);
+    });
+	return;
+
+
+	function waitFor(selector, {root = document, timeout = 30000} = {}) {
+	  return new Promise((resolve, reject) => {
+		const existing = root.querySelector(selector);
+		if (existing) {
+		  resolve(existing);
+		  return;
+		}
+		const observer = new MutationObserver(() => {
+		  const element = root.querySelector(selector);
+		  if (!element) return;
+		  observer.disconnect();
+		  resolve(element);
+		});
+		observer.observe(root === document ? document.body : root, {
+		  childList: true,
+		  subtree: true,
+		});
+		setTimeout(() => {
+		  observer.disconnect();
+		  reject(new Error(`Timed out waiting for ${selector}`));
+		}, timeout);
+	  });
+	}
   }
-
-  return;
-}
 
   // === Training Side ===
 
@@ -104,11 +139,12 @@ function renderTable(counts, link, type) {
     <br><a href="${link}" target="_blank" style="font-weight: bold;">${type}</a>`;
 };
 
-  function buildTransferLink(counts, categoryId) {
-  const baseUrl = `https://www.neopets.com/safetydeposit.phtml?category=${categoryId}`;
+function buildTransferLink(counts, searchTerm) {
+  const baseUrl = `https://www.neopets.com/safetydeposit.phtml?obj_name=${searchTerm}`;
   const queryString = counts
     .map(item => `fill[${item.id}]=${item.count}`)
     .join("&");
+
   return `${baseUrl}&${queryString}`;
 }
 
@@ -120,23 +156,23 @@ function renderTable(counts, link, type) {
   let counts = [];
   let linkText = "SDB link";
 
-  let category = 2; // Default to codestones
+  let searchTerm = "codestone";
 
 if (url.includes("island/training")) {
   counts = countItems(itemsToCount.codestones.slice(0, 10), container);
   linkText = "Retrieve Codestones from SDB";
-  category = 2;
+  searchTerm = "codestone";
 } else if (url.includes("island/fight_training")) {
   counts = countItems(itemsToCount.codestones.slice(10), container);
   linkText = "Retrieve Red Codestones from SDB";
-  category = 2;
+  searchTerm = "codestone";
 } else if (url.includes("pirates/academy")) {
   counts = countItems(itemsToCount.dubloons, container);
   linkText = "Retrieve Dubloons from SDB";
-  category = 3;
+  searchTerm = "dubloon+coin";
 }
 
-const sdbLink = buildTransferLink(counts, category);
+const sdbLink = buildTransferLink(counts, searchTerm);
   const newHeaderText = renderTable(counts, sdbLink, linkText);
 
   const headerText = document.querySelector("td.content > div > p > b") || document.querySelector("td.content > p > b");
