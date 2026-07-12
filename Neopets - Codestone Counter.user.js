@@ -1,7 +1,7 @@
 // ==UserScript==
 // @name         Neopets - Codestone Counter (with SDB Autofill)
 // @namespace    http://tampermonkey.net/
-// @version      2026-07-11
+// @version      2026-07-11b
 // @description  Counts needed training items, links to your SDB, and pre-fills return fields there. Now supports the updated SDB.
 // @author       Lendri Mujina
 // @match        *://www.neopets.com/island/training.phtml?type=status*
@@ -43,6 +43,7 @@
 		  const itemQtyInput = itemRow.querySelector(".np-stepper-input");
 		  itemCheckbox.click();
 		  itemQtyInput.value = value;
+		itemQtyInput.dispatchEvent(new Event("input", { bubbles: true }));
 		  console.log(`[SDB Autofill] Set item ${itemId} to ${value}`);
 		}
 	  }
