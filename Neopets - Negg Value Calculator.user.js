@@ -6,6 +6,7 @@
 // @description    Displays how many Neopoints per Negg Token redeemable Neggs cost in user shops.
 // @copyright      Lendri Mujina
 // @icon           https://pets.neopets.com/cp/j58z8q5z/1/1.png
+// @downloadURL https://raw.githubusercontent.com/LendriMujina/Lendri-s-Userscripts/refs/heads/main/Neopets%20-%20Negg%20Value%20Calculator.user.js
 // @grant          none
 // ==/UserScript==
 
