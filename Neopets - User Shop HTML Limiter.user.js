@@ -1,7 +1,7 @@
 // ==UserScript==
 // @name         Neopets - User Shop HTML Limiter
 // @namespace    http://tampermonkey.net/
-// @version      2024-11-03
+// @version      2026-12-08
 // @description  Limit the size of custom shop descriptions by putting them in a scrollbox with a configurable height.
 // @author       Lendri Mujina
 // @include      *://*.neopets.com/browseshop*
@@ -11,19 +11,12 @@
 // @grant        none
 // ==/UserScript==
 
-(function() {
+(function () {
     'use strict';
-
-    // Configuration: Set the maximum height for the shop description.
-    const maxHeight = "300px";
-
-    let pageContent = document.body.innerHTML;
-
-    // Define the regex pattern to find the content within the specific markers. Taken from coreha's Remove Custom User Shop Layouts script.
-    const customCode = /<!-- desc start -->[\s\S]*<!-- desc end -->/ig;
-
-    // Replace the matched content with <article> tags and specified styles
-    document.body.innerHTML = pageContent.replace(customCode, match => {
-        return `<article id="shopDescription" style="max-height:${maxHeight};overflow:auto;">${match}</article>`;
-    });
+    
+  var shopHTML = document.querySelector(".bsp-description-inline");
+  
+  shopHTML.style.maxHeight = "250px";
+  shopHTML.style.overflowY = "scroll";
+  
 })();
