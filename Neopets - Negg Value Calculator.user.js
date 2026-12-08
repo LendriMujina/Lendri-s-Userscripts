@@ -105,7 +105,7 @@ for (let i = 0; i < shopItems.length; i++) {
 		var npCost = itemButton.getAttribute("data-price");
 		var itemTokens = neggValues[itemName];
 		var npPerNt = Math.ceil(npCost / itemTokens);
-		neggEvaluation.innerHTML = "🍆"+itemTokens+" | 🪙" + npPerNt.toLocaleString('en-US') + "<span style='font-size:0.8em;'>/<sub>NT</sub></span>";
+		neggEvaluation.innerHTML = "🥚"+itemTokens+" | 🪙" + npPerNt.toLocaleString('en-US') + "<span style='font-size:0.8em;'>/<sub>NT</sub></span>";
 		itemButton.appendChild(neggEvaluation);
         console.log(neggEvaluation);
 	}
