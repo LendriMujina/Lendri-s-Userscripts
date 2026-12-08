@@ -1,12 +1,11 @@
 // ==UserScript==
 // @name           Neopets - Negg Value Calculator
-// @version        2026-11-24
+// @version        2026-12-08
 // @namespace      https://staybrowser.com/
 // @match          *://www.neopets.com/browseshop.phtml?owner=*
 // @description    Displays how many Neopoints per Negg Token redeemable Neggs cost in user shops.
-// @copyright      Lendri Mujina
+// @author         Lendri Mujina
 // @icon           https://pets.neopets.com/cp/j58z8q5z/1/1.png
-// @downloadURL https://raw.githubusercontent.com/LendriMujina/Lendri-s-Userscripts/refs/heads/main/Neopets%20-%20Negg%20Value%20Calculator.user.js
 // @grant          none
 // ==/UserScript==
 
@@ -26,6 +25,7 @@ var neggValues = { //Table of all redeemable Neggs with their token values.
 	"Chocolate Orange Easter Negg":22,
 	"Christmas Pattern Negg":8,
 	"Chyrsaberry Surprise Easter Negg":12,
+    "Chocolate Ice Cream":"7*",
 	"Circuit Negg":10,
 	"Cog Halloween Negg":5,
 	"Combomelon Easter Negg":12,
