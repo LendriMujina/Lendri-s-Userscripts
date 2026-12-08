@@ -1,7 +1,7 @@
 // ==UserScript==
 // @name         Neopets - Un-Usuki Shops
 // @namespace    http://tampermonkey.net/
-// @version      2025-04-03
+// @version      2026-12-08
 // @description  Replaces that repetitive avatar shopkeeper image with a random one.
 // @author       Lendri Mujina
 // @include      *://*.neopets.com/browseshop*
@@ -26,7 +26,7 @@
   }
 
   // Get the shopkeeper image element and apply a temporary style to hide it
-  const shopkeeper = document.querySelector('td.content > div[align="center"] > img');
+  const shopkeeper = document.querySelector('div.bsp-hero > img');
   if (!shopkeeper) return; // Exit if no shopkeeper image is found
 
   // Extract the filename and determine if the transparent version is used
