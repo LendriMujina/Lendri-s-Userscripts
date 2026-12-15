@@ -1,13 +1,11 @@
 // ==UserScript==
 // @name         TV Tropes - Colored Subwikis
 // @namespace    https://stay.app/
-// @version      2024-11-03
+// @version      2024-11-03b
 // @description  Restores the old color scheme to subwiki pages
 // @match        https://*.tvtropes.org/pmwiki/pmwiki.php/*
 // @match        https://tvtropes.org/pmwiki/pmwiki.php/*
 // @grant        none
-// @downloadURL  https://raw.githubusercontent.com/LendriMujina/Lendri-s-Userscripts/refs/heads/main/TV%20Tropes%20-%20Colored%20Subwikis
-// @updateURL    https://raw.githubusercontent.com/LendriMujina/Lendri-s-Userscripts/refs/heads/main/TV%20Tropes%20-%20Colored%20Subwikis
 // @icon         https://www.google.com/s2/favicons?sz=64&domain=tvtropes.org
 // ==/UserScript==
 (function () {
