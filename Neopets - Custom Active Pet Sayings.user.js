@@ -1,6 +1,6 @@
     // ==UserScript==
     // @name           Neopets - Custom Active Pet Sayings
-    // @version        2024-11-03
+    // @version        2024-11-03b
     // @namespace      http://www.neopets.com/
     // @match          *.neopets.com/*
     // @description    Make your active pet occasionally talk, just like in the old layout.
