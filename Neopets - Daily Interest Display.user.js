@@ -5,7 +5,6 @@
 // @description  Show daily bank interest below annual interest
 // @author       Lendri Mujina
 // @match        *://www.neopets.com/bank.phtml*
-// @downloadURL  https://raw.githubusercontent.com/LendriMujina/Lendri-s-Userscripts/refs/heads/main/Neopets%20-%20Daily%20Interest%20Display.user.js
 // @icon         https://pets.neopets.com/cp/j58z8q5z/1/1.png
 // @grant        none
 // ==/UserScript==
